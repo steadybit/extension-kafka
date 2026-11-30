@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.2.33
+
+- build(deps): bump alpine from 3.23 to 3.24
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/twmb/franz-go from 1.22.2 to 1.22.3
+- build(deps): bump github.com/twmb/franz-go/pkg/kadm
+- chore: fix helm chart description
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#161)
+- ci: restart test environments without the deployer token (#169)
+- ci: stop passing unused secrets to the shared workflow (#163)
+
 ## v1.2.32
 
 - build(deps): bump the steadybit group with 2 updates
