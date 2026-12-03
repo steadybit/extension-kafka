@@ -10,7 +10,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-kafka/config"
@@ -250,14 +249,12 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
 	}
 
-	var group kadm.DescribedGroup
 	if len(groups.Sorted()) == 0 {
-		log.Err(err).Msgf("No consumer group with that name %s.", state.ConsumerGroupName)
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Consumer group %s not found in Kafka.", state.ConsumerGroupName), nil))
 	} else if len(groups.Sorted()) > 1 {
-		log.Err(err).Msgf("More than 1 consumer group with that name %s.", state.ConsumerGroupName)
-	} else {
-		group = groups.Sorted()[0]
+		return nil, new(extension_kit.ToError(fmt.Sprintf("More than one consumer group found in Kafka for name %s.", state.ConsumerGroupName), nil))
 	}
+	group := groups.Sorted()[0]
 
 	completed := now.After(state.End)
 	var checkError *action_kit_api.ActionKitError

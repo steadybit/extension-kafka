@@ -10,7 +10,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-kafka/config"
@@ -108,14 +107,12 @@ func (f kafkaBrokerElectNewLeaderAttack) Start(ctx context.Context, state *Kafka
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s. Full response: %v", state.Topic, err), err))
 	}
 
-	var topicDetail kadm.TopicDetail
 	if len(topics.Sorted()) == 0 {
-		log.Err(err).Msgf("No topic with that name %s.", state.Topic)
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Topic %s not found in Kafka.", state.Topic), nil))
 	} else if len(topics.Sorted()) > 1 {
-		log.Err(err).Msgf("More than 1 topic with that name %s.", state.Topic)
-	} else {
-		topicDetail = topics.Sorted()[0]
+		return nil, new(extension_kit.ToError(fmt.Sprintf("More than one topic found in Kafka for name %s.", state.Topic), nil))
 	}
+	topicDetail := topics.Sorted()[0]
 	partition := topicDetail.Partitions[state.Partition]
 
 	assignment := kadm.AlterPartitionAssignmentsReq{}
