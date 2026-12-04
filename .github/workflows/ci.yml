@@ -21,6 +21,8 @@ jobs:
   extension-ci:
     uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@main # NOSONAR githubactions:S7637 - our own action
     with:
+      # The e2e suites run in parallel jobs, alongside the image build; the audit waits for them.
+      e2e_runtimes: '["TestWithMinikube", "TestWithMinikubeSelfSignedCertificate"]'
       runs_on: ubuntu-latest
       build_linux_packages: true
       run_make_prepare_audit: true
