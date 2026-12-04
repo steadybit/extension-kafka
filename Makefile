@@ -38,14 +38,30 @@ prepare_audit:
 	wget https://github.com/deviceinsight/kafkactl/releases/download/v5.11.1/kafkactl_5.11.1_linux_amd64.deb
 	sudo dpkg -i kafkactl_5.11.1_linux_amd64.deb
 
-## audit: run quality control checks
+## audit: run quality control checks - in CI the e2e tests run separately (see e2e-test)
 .PHONY: audit
 audit:
 	gofmt -l .
 	go vet ./...
 	go run honnef.co/go/tools/cmd/staticcheck@latest -checks=all,-SA1019,-ST1000,-ST1003,-U1000 ./...
+ifeq ($(CI), true)
+	go test -race -vet=off -timeout 30m -coverprofile=coverage.out $(shell go list ./... | grep -v '/e2e$$')
+else
 	go test -race -vet=off -timeout 30m -coverprofile=coverage.out ./...
+endif
 	go mod verify
+
+## e2e-test: run the e2e tests. In CI, E2E_RUNTIMES names the one suite to run (a TestWithMinikube* test
+## function, see e2e_runtimes in .github/workflows/ci.yml), so they run in parallel jobs, each keeping its
+## own coverage file. -v prints how long each test case takes.
+.PHONY: e2e-test
+e2e-test:
+ifdef E2E_RUNTIMES
+	go test -race -vet=off -timeout 30m -v -run '^$(E2E_RUNTIMES)$$' ./e2e/...
+	mv e2e/e2e-coverage-docker.out e2e/e2e-coverage-$(E2E_RUNTIMES).out
+else
+	go test -race -vet=off -timeout 30m -v ./e2e/...
+endif
 
 ## charttesting: Run Helm chart unit tests
 .PHONY: charttesting
