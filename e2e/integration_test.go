@@ -136,6 +136,15 @@ func validateActions(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 	assert.NoError(t, actValidate.ValidateEndpointReferences("/", e.Client))
 }
 
+// The broker config attacks below last longer than their checks can take: each kafkactl call starts a pod
+// in the cluster, which can take several seconds. With an attack as short as the check, the attack sometimes
+// restored the value before kafkactl could read it. Once the value is seen, the test cancels the attack,
+// which runs its stop and so restores the value, without waiting for the attack to end.
+const (
+	attackDuration = 60000 // ms
+	checkTimeout   = 45 * time.Second
+)
+
 func testAlterNumIoThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 	// Discover a target to get the cluster name - must be from first cluster (my-kafka) since kafkactl is configured for it
 	discoveredTarget, err := e2e.PollForTarget(t.Context(), e, "com.steadybit.extension_kafka.broker", func(target discovery_kit_api.Target) bool {
@@ -156,7 +165,7 @@ func testAlterNumIoThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 		Duration  int     `json:"duration"`
 		IoThreads float32 `json:"io_threads"`
 	}{
-		Duration:  20000,
+		Duration:  attackDuration,
 		IoThreads: 2.0,
 	}
 
@@ -169,9 +178,9 @@ func testAlterNumIoThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 		brokerConfig, err := kafkactl(t.Context(), "describe", "broker", "0")
 		assert.NoError(c, err, "Failed to describe broker config")
 		assert.Regexp(c, `num\.io\.threads\s+2\b`, brokerConfig, "property not found")
-	}, 20*time.Second, 1*time.Second, "num.io.threads should be set to 2")
+	}, checkTimeout, 1*time.Second, "num.io.threads should be set to 2")
 
-	require.NoError(t, reduceThreadsAction.Wait())
+	require.NoError(t, reduceThreadsAction.Cancel())
 	require.NotEmpty(t, reduceThreadsAction.Messages())
 
 	// Increase
@@ -184,9 +193,9 @@ func testAlterNumIoThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 		brokerConfig, err := kafkactl(t.Context(), "describe", "broker", "0")
 		assert.NoError(c, err, "Failed to describe broker config")
 		assert.Regexp(c, `num\.io\.threads\s+16\b`, brokerConfig, "property not found")
-	}, 20*time.Second, 1*time.Second, "num.io.threads should be set to 16")
+	}, checkTimeout, 1*time.Second, "num.io.threads should be set to 16")
 
-	require.NoError(t, increaseThreadsAction.Wait())
+	require.NoError(t, increaseThreadsAction.Cancel())
 	require.NotEmpty(t, increaseThreadsAction.Messages())
 }
 
@@ -210,7 +219,7 @@ func testAlterNumNetworkThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension)
 		Duration       int `json:"duration"`
 		NetworkThreads int `json:"network_threads"`
 	}{
-		Duration:       20000,
+		Duration:       attackDuration,
 		NetworkThreads: 2,
 	}
 
@@ -223,9 +232,9 @@ func testAlterNumNetworkThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension)
 		brokerConfig, err := kafkactl(t.Context(), "describe", "broker", "0")
 		assert.NoError(c, err, "Failed to describe broker config")
 		assert.Regexp(c, `num\.network\.threads\s+2\b`, brokerConfig, "property not found")
-	}, 20*time.Second, 1*time.Second, "num.network.threads should be set to 2")
+	}, checkTimeout, 1*time.Second, "num.network.threads should be set to 2")
 
-	require.NoError(t, reduceThreadsAction.Wait())
+	require.NoError(t, reduceThreadsAction.Cancel())
 	require.NotEmpty(t, reduceThreadsAction.Messages())
 
 	// Increase
@@ -238,9 +247,9 @@ func testAlterNumNetworkThreads(t *testing.T, _ *e2e.Minikube, e *e2e.Extension)
 		brokerConfig, err := kafkactl(t.Context(), "describe", "broker", "0")
 		assert.NoError(c, err, "Failed to describe broker config")
 		assert.Regexp(c, `num\.network\.threads\s+16\b`, brokerConfig, "property not found")
-	}, 20*time.Second, 1*time.Second, "num.network.threads should be set to 16")
+	}, checkTimeout, 1*time.Second, "num.network.threads should be set to 16")
 
-	require.NoError(t, increaseThreadsAction.Wait())
+	require.NoError(t, increaseThreadsAction.Cancel())
 	require.NotEmpty(t, increaseThreadsAction.Messages())
 }
 
@@ -264,7 +273,7 @@ func testAlterLimitConnectionCreationRate(t *testing.T, _ *e2e.Minikube, e *e2e.
 		Duration       int `json:"duration"`
 		ConnectionRate int `json:"connection_rate"`
 	}{
-		Duration:       20000,
+		Duration:       attackDuration,
 		ConnectionRate: 1,
 	}
 
@@ -278,9 +287,9 @@ func testAlterLimitConnectionCreationRate(t *testing.T, _ *e2e.Minikube, e *e2e.
 		brokerConfig, err := kafkactl(t.Context(), "describe", "broker", "0")
 		assert.NoError(c, err, "Failed to describe broker config")
 		assert.Regexp(c, `max\.connection\.creation\.rate\s+1`, brokerConfig, "property not found")
-	}, 20*time.Second, 1*time.Second, "max.connection.creation.rate should be set to 1")
+	}, checkTimeout, 1*time.Second, "max.connection.creation.rate should be set to 1")
 
-	require.NoError(t, action.Wait())
+	require.NoError(t, action.Cancel())
 	require.NotEmpty(t, action.Messages())
 }
 
@@ -293,7 +302,7 @@ func testAlterMaxMessageBytes(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 		Duration int `json:"duration"`
 		MaxBytes int `json:"max_bytes"`
 	}{
-		Duration: 20000,
+		Duration: attackDuration,
 		MaxBytes: 40000,
 	}
 
@@ -322,11 +331,11 @@ func testAlterMaxMessageBytes(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 
 	require.EventuallyWithT(t, func(c *assert.CollectT) {
 		out, err = kafkactl(t.Context(), "produce", "foo", "-v", message)
-		require.Error(t, err, out)
-	}, 20*time.Second, 1*time.Second, "long messages should be rejected")
+		assert.Error(c, err, out)
+	}, checkTimeout, 1*time.Second, "long messages should be rejected")
 
 	//goland:noinspection GoDfaNilDereference
-	require.NoError(t, action.Wait())
+	require.NoError(t, action.Cancel())
 	require.NotEmpty(t, action.Messages())
 }
 
