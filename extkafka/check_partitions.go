@@ -261,6 +261,10 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 		return nil, new(extension_kit.ToError(fmt.Sprintf("More than one topic found in Kafka for name %s.", state.TopicName), nil))
 	}
 	topicDetail := topics.Sorted()[0]
+	// Kafka answers an unknown topic with one entry carrying UNKNOWN_TOPIC_OR_PARTITION.
+	if topicDetail.Err != nil {
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to describe topic %s in Kafka: %s", state.TopicName, topicDetail.Err.Error()), topicDetail.Err))
+	}
 
 	completed := now.After(state.End)
 	var checkError *action_kit_api.ActionKitError
