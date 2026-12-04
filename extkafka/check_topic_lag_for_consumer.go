@@ -10,14 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-kafka/config"
 	extension_kit "github.com/steadybit/extension-kit"
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extutil"
-	"github.com/twmb/franz-go/pkg/kadm"
 )
 
 type ConsumerGroupLagCheckAction struct{}
@@ -227,14 +225,12 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
 	}
 
-	var groupLag kadm.DescribedGroupLag
 	if len(lags.Sorted()) == 0 {
-		log.Err(err).Msgf("No lags for consumer group with that name %s.", state.ConsumerGroupName)
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Kafka returned no lag for consumer group %s.", state.ConsumerGroupName), nil))
 	} else if len(lags.Sorted()) > 1 {
-		log.Err(err).Msgf("More than 1 lag description for consumer group with that name %s.", state.ConsumerGroupName)
-	} else {
-		groupLag = lags.Sorted()[0]
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Kafka returned more than one lag description for consumer group %s.", state.ConsumerGroupName), nil))
 	}
+	groupLag := lags.Sorted()[0]
 
 	if groupLag.FetchErr != nil {
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Error when fetching or describing the consumer group %s: %s", state.ConsumerGroupName, groupLag.FetchErr.Error()), groupLag.FetchErr))
