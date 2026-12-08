@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.2.34
+
+- build(deps): bump github.com/steadybit/action-kit/go/action_kit_test
+- build(deps): bump github.com/twmb/franz-go/pkg/kmsg
+- build(deps): bump k8s.io/api from 0.37.2 to 0.37.3
+- build(deps): bump k8s.io/apimachinery from 0.37.2 to 0.37.3
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: stop passing the unused token to ghcr-cleanup (#171)
+- ci: run the two e2e suites in parallel jobs, outside the audit (#177)
+
 ## v1.2.33
 
 - build(deps): bump alpine from 3.23 to 3.24
