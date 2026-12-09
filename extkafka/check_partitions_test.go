@@ -306,7 +306,7 @@ func TestCheckPartitions_at_least_once(t *testing.T) {
 		require.NoError(t, err)
 		assert.True(t, result.Completed)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Topic 'steadybit' didn't have the expected changes '[in sync replicas changed]' at least once.", result.Error.Title)
+		assert.Equal(t, "Topic 'steadybit' didn't have the expected changes '[in sync replicas changed]' at least once", result.Error.Title)
 	})
 }
 

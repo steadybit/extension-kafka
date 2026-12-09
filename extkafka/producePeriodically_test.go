@@ -272,6 +272,6 @@ func TestNewHTTPCheckActionPeriodically_All_Failure(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, stopResult.Metrics)
 	assert.NotNil(t, stopResult.Error)
-	assert.Equal(t, stopResult.Error.Title, "Success Rate (0.00%) was below 100%")
+	assert.Equal(t, stopResult.Error.Title, "Success rate (0.00%) was below 100%")
 	assert.Equal(t, executionRunData.requestSuccessCounter.Load(), uint64(0))
 }

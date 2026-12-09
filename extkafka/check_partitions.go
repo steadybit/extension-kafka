@@ -36,10 +36,11 @@ type PartitionsCheckState struct {
 	FailEarly               bool
 	// DeviationSeen and DeviationTitle are used in 'fail at end' mode (FailEarly = false) to remember
 	// that a deviating change was observed during the step so the failure can be reported once the step ends.
-	DeviationSeen  bool
-	DeviationTitle string
-	BrokerHosts    []string
-	ClusterName    string // Cluster name for multi-cluster support
+	DeviationSeen   bool
+	DeviationTitle  string
+	DeviationDetail string
+	BrokerHosts     []string
+	ClusterName     string // Cluster name for multi-cluster support
 }
 
 const (
@@ -254,7 +255,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 
 	topics, err := client.ListTopics(ctx, state.TopicName)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s. Full response: %v", state.TopicName, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s", state.TopicName), err))
 	}
 
 	var topicDetail kadm.TopicDetail
@@ -321,11 +322,11 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 					if state.FailEarly {
 						// Fail as soon as a deviating change is observed (present tense - it is deviating now).
 						checkError = new(action_kit_api.ActionKitError{
-							Title: fmt.Sprintf("Topic '%s' has an unexpected change '%s' whereas '%s' is expected. Change(s) : %v",
+							Title: fmt.Sprintf("Topic '%s' has an unexpected change '%s' whereas '%s' is expected",
 								state.TopicName,
 								c,
-								state.ExpectedChanges,
-								changes[c]),
+								state.ExpectedChanges),
+							Detail: new(fmt.Sprintf("Change(s): %v", changes[c])),
 							Status: extutil.Ptr(action_kit_api.Failed),
 						})
 					} else {
@@ -334,11 +335,11 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 						// Keep the first-seen deviation rather than letting a later one overwrite it.
 						state.DeviationSeen = true
 						if state.DeviationTitle == "" {
-							state.DeviationTitle = fmt.Sprintf("Topic '%s' had an unexpected change '%s' whereas '%s' is expected. Change(s) : %v",
+							state.DeviationTitle = fmt.Sprintf("Topic '%s' had an unexpected change '%s' whereas '%s' is expected",
 								state.TopicName,
 								c,
-								state.ExpectedChanges,
-								changes[c])
+								state.ExpectedChanges)
+							state.DeviationDetail = fmt.Sprintf("Change(s): %v", changes[c])
 						}
 					}
 				}
@@ -346,6 +347,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 			if !state.FailEarly && completed && state.DeviationSeen {
 				checkError = new(action_kit_api.ActionKitError{
 					Title:  state.DeviationTitle,
+					Detail: extutil.Ptr(state.DeviationDetail),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
@@ -358,7 +360,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Topic '%s' didn't have the expected changes '%s' at least once.",
+					Title: fmt.Sprintf("Topic '%s' didn't have the expected changes '%s' at least once",
 						state.TopicName,
 						state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),

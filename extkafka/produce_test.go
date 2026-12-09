@@ -148,7 +148,7 @@ func TestAction_Stop(t *testing.T) {
 				SuccessRate: 100,
 			},
 			executionRunData: getExecutionRunData(4, 11),
-			wantedError:      extension_kit.ToError("Success Rate (36.36%) was below 100%", nil),
+			wantedError:      extension_kit.ToError("Success rate (36.36%) was below 100%", nil),
 		},
 	}
 	for _, tt := range tests {

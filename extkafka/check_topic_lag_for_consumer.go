@@ -224,7 +224,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 
 	lags, err := client.Lag(ctx, state.ConsumerGroupName)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s", state.ConsumerGroupName), err))
 	}
 
 	var groupLag kadm.DescribedGroupLag
@@ -258,7 +258,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 		// check recovers when the lag drops back - consistent with the other fail-early checks.
 		if breaching {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("Consumer Group Lag is higher than the acceptable threshold '%d'.",
+				Title: fmt.Sprintf("Consumer group lag is higher than the acceptable threshold '%d'",
 					state.AcceptableLag),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})
@@ -266,7 +266,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 	} else if completed && state.StateCheckFailed {
 		// Otherwise only report a breach once the step ends (past tense - it may have recovered).
 		checkError = new(action_kit_api.ActionKitError{
-			Title: fmt.Sprintf("Consumer Group Lag was higher at least once than acceptable threshold  '%d'.",
+			Title: fmt.Sprintf("Consumer group lag was higher at least once than the acceptable threshold '%d'",
 				state.AcceptableLag),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})

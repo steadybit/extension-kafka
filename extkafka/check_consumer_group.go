@@ -247,7 +247,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 
 	groups, err := client.DescribeGroups(ctx, state.ConsumerGroupName)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s", state.ConsumerGroupName), err))
 	}
 
 	var group kadm.DescribedGroup
@@ -268,7 +268,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 				if state.FailEarly {
 					// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 					checkError = new(action_kit_api.ActionKitError{
-						Title: fmt.Sprintf("Consumer Group '%s' has state '%s' whereas '%s' is expected.",
+						Title: fmt.Sprintf("Consumer group '%s' has state '%s' whereas '%s' is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState),
@@ -280,7 +280,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 					// Keep the first-seen deviation rather than letting a later one overwrite it.
 					state.DeviationSeen = true
 					if state.DeviationTitle == "" {
-						state.DeviationTitle = fmt.Sprintf("Consumer Group '%s' had state '%s' whereas '%s' is expected.",
+						state.DeviationTitle = fmt.Sprintf("Consumer group '%s' had state '%s' whereas '%s' is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState)
@@ -299,7 +299,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 			}
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Consumer Group '%s' didn't have status '%s' at least once.",
+					Title: fmt.Sprintf("Consumer group '%s' didn't have status '%s' at least once",
 						group.Group,
 						state.ExpectedState),
 					Status: extutil.Ptr(action_kit_api.Failed),

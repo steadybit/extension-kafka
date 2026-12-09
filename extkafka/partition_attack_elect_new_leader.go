@@ -105,7 +105,7 @@ func (f kafkaBrokerElectNewLeaderAttack) Start(ctx context.Context, state *Kafka
 	// Find the corresponding leader info
 	topics, err := client.ListTopics(ctx, state.Topic)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s. Full response: %v", state.Topic, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s", state.Topic), err))
 	}
 
 	var topicDetail kadm.TopicDetail
