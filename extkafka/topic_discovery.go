@@ -45,8 +45,8 @@ func (r *kafkaTopicDiscovery) Describe() discovery_kit_api.DiscoveryDescription 
 func (r *kafkaTopicDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       kafkaTopicTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "Kafka Topic", Other: "Kafka Topics"},
-		Category: new("kafka"),
+		Label:    discovery_kit_api.PluralLabel{One: "Kafka topic", Other: "Kafka topics"},
+		Category: new("Kafka"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(kafkaIcon),
 		Table: discovery_kit_api.Table{

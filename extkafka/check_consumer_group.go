@@ -55,7 +55,7 @@ func (m *ConsumerGroupCheckAction) NewEmptyState() ConsumerGroupCheckState {
 func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", kafkaConsumerTargetId),
-		Label:       "Check Consumer State",
+		Label:       "Check consumer state",
 		Description: "Monitor consumer group state transitions (Stable, Dead, Rebalancing) during an experiment. For broker-level monitoring, use Check Brokers. For topic partition changes, use Check Partitions.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -64,7 +64,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "consumer group name",
+					Label:       "Consumer group name",
 					Description: new("Find consumer group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.consumer-group.name=\"\"",
 				},
@@ -85,7 +85,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "expectedStateList",
-				Label:       "Expected State List",
+				Label:       "Expected state list",
 				Description: new("Which consumer group states to expect. The check succeeds if the group is in any of the selected states. This parameter is specific to consumer group checks — for topic partition checks, use 'expectedChanges' instead."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
@@ -118,7 +118,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State Check Mode",
+				Label:        "State check mode",
 				Description:  new("How the expected state is evaluated. 'All the time': every poll must match. 'At least once': match once during the duration. Note: partition checks use 'changeCheckMode' instead."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
@@ -146,7 +146,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Kafka Consumer Group State",
+				Title: "Kafka consumer group state",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "kafka.consumer-group.name",
 				},

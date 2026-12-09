@@ -47,8 +47,8 @@ func (r *kafkaBrokerDiscovery) Describe() discovery_kit_api.DiscoveryDescription
 func (r *kafkaBrokerDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       kafkaBrokerTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "Kafka Broker", Other: "Kafka Brokers"},
-		Category: new("kafka"),
+		Label:    discovery_kit_api.PluralLabel{One: "Kafka broker", Other: "Kafka brokers"},
+		Category: new("Kafka"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(kafkaIcon),
 		Table: discovery_kit_api.Table{
@@ -151,15 +151,15 @@ func (r *kafkaBrokerDiscovery) DescribeAttributes() []discovery_kit_api.Attribut
 		{
 			Attribute: "kafka.cluster.id",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Kafka cluster id",
-				Other: "Kafka cluster ids",
+				One:   "Kafka cluster ID",
+				Other: "Kafka cluster IDs",
 			},
 		},
 		{
 			Attribute: "kafka.broker.node-id",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Kafka broker node id",
-				Other: "Kafka broker node ids",
+				One:   "Kafka broker node ID",
+				Other: "Kafka broker node IDs",
 			},
 		},
 		{

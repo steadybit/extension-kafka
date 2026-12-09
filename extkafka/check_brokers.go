@@ -62,7 +62,7 @@ func (m *CheckBrokersAction) NewEmptyState() CheckBrokersState {
 func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", kafkaBrokerTargetId),
-		Label:       "Check Brokers",
+		Label:       "Check brokers",
 		Description: "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use Check Partitions instead. For consumer group state, use Check Consumer State.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -71,7 +71,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by cluster name",
+					Label:       "By cluster name",
 					Description: new("Find brokers by cluster name"),
 					Query:       "kafka.cluster.name=\"\"",
 				},
@@ -92,12 +92,12 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "expectedChanges",
-				Label:       "Expected Changes",
+				Label:       "Expected changes",
 				Description: new("Which broker-level changes to watch for. If left empty, any broker change triggers the check."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "New Controller Elected",
+						Label: "New controller elected",
 						Value: BrokerControllerChanged,
 					},
 					action_kit_api.ExplicitParameterOption{
@@ -109,7 +109,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "changeCheckMode",
-				Label:        "Change Check Mode",
+				Label:        "Change check mode",
 				Description:  new("How the expected changes are evaluated. 'All the time' means every poll must detect the change. 'At least once' means the change must be observed at least once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
@@ -137,7 +137,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Kafka Broker Changes",
+				Title: "Kafka broker changes",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.id",
 				},

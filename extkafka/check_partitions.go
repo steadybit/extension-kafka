@@ -66,7 +66,7 @@ func (m *PartitionsCheckAction) NewEmptyState() PartitionsCheckState {
 func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-partitions", kafkaTopicTargetId),
-		Label:       "Check Partitions",
+		Label:       "Check partitions",
 		Description: "Monitor topic partition changes (leader elections, replica and in-sync-replica changes, offline replicas) during an experiment. Uses 'changeCheckMode' and 'expectedChanges' parameters — not 'stateCheckMode' (that belongs to Check Consumer State).",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -75,7 +75,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "topic name",
+					Label:       "Topic name",
 					Description: new("Find topic group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.topic.name=\"\"",
 				},
@@ -96,24 +96,24 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "expectedChanges",
-				Label:       "Expected Changes",
+				Label:       "Expected changes",
 				Description: new("Which partition-level changes to watch for. If left empty, any partition change triggers the check. This parameter is specific to partition checks — consumer group checks use 'expectedStateList' instead."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "New Leader Elected",
+						Label: "New leader elected",
 						Value: LeaderChanged,
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "Replicas Changed",
+						Label: "Replicas changed",
 						Value: ReplicasChanged,
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "Offline Replicas Changed",
+						Label: "Offline replicas changed",
 						Value: OfflineReplicasChanged,
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "In-Sync Replicas Changed",
+						Label: "In-sync replicas changed",
 						Value: InSyncReplicasChanged,
 					},
 				}),
@@ -121,7 +121,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "changeCheckMode",
-				Label:        "Change Check Mode",
+				Label:        "Change check mode",
 				Description:  new("How the expected changes are evaluated. 'All the time' means every poll must detect the change. 'At least once' means the change must be observed at least once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
@@ -149,7 +149,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Kafka Topic Changes",
+				Title: "Kafka topic changes",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "kafka.topic.name",
 				},

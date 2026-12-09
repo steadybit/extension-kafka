@@ -75,7 +75,7 @@ func TestDeleteRecords_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, kafkaTopicTargetId+".delete-records", desc.Id)
-	assert.Equal(t, "Trigger Delete Records", desc.Label)
+	assert.Equal(t, "Trigger delete records", desc.Label)
 	assert.Equal(t, action_kit_api.TimeControlInstantaneous, desc.TimeControl)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)
 	require.NotNil(t, desc.TargetSelection)

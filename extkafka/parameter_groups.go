@@ -6,8 +6,8 @@ package extkafka
 import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
 const (
-	groupRecordContent    = "Record Content"
-	groupProducerBehavior = "Producer Behavior"
+	groupRecordContent    = "Record content"
+	groupProducerBehavior = "Producer behavior"
 )
 
 var (

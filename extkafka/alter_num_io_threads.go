@@ -34,7 +34,7 @@ func (k *AlterNumberIOThreadsAttack) NewEmptyState() AlterState {
 func (k *AlterNumberIOThreadsAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.limit-io-threads", kafkaBrokerTargetId),
-		Label:       "Limit IO Threads",
+		Label:       "Limit IO threads",
 		Description: "Reduce the broker's num.io.threads to degrade disk I/O capacity, causing increased latency or request timeouts. The original value is restored when the attack ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -42,7 +42,7 @@ func (k *AlterNumberIOThreadsAttack) Describe() action_kit_api.ActionDescription
 			TargetType: kafkaBrokerTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "broker node id",
+					Label:       "Broker node ID",
 					Description: new("Find broker by cluster name and id"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.broker.node-id=\"\"",
 				},
@@ -55,7 +55,7 @@ func (k *AlterNumberIOThreadsAttack) Describe() action_kit_api.ActionDescription
 		Parameters: []action_kit_api.ActionParameter{
 			durationAlter,
 			{
-				Label:        "Number of IO Threads",
+				Label:        "Number of IO threads",
 				Description:  new("The target number of I/O threads per broker. Set to a low value (e.g., 1) to severely limit disk I/O capacity. The original value is restored at the end of the attack. The change may be applied incrementally if Kafka’s permissible range requires it."),
 				Name:         "io_threads",
 				Type:         action_kit_api.ActionParameterTypeInteger,

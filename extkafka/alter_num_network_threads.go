@@ -34,7 +34,7 @@ func (k *AlterNumberNetworkThreadsAttack) NewEmptyState() AlterState {
 func (k *AlterNumberNetworkThreadsAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.limit-network-threads", kafkaBrokerTargetId),
-		Label:       "Limit Network Threads",
+		Label:       "Limit network threads",
 		Description: "Reduce the broker's num.network.threads to limit its ability to process network requests from clients. The original value is restored when the attack ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -42,7 +42,7 @@ func (k *AlterNumberNetworkThreadsAttack) Describe() action_kit_api.ActionDescri
 			TargetType: kafkaBrokerTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "broker node id",
+					Label:       "Broker node ID",
 					Description: new("Find broker by cluster name and id"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.broker.node-id=\"\"",
 				},
@@ -55,7 +55,7 @@ func (k *AlterNumberNetworkThreadsAttack) Describe() action_kit_api.ActionDescri
 		Parameters: []action_kit_api.ActionParameter{
 			durationAlter,
 			{
-				Label:        "Number of Network Threads",
+				Label:        "Number of network threads",
 				Description:  new("Target number of network threads per broker. Set low (e.g., 1) to limit request processing. Restored on attack end. May be applied incrementally per Kafka’s permissible range."),
 				Name:         "network_threads",
 				Type:         action_kit_api.ActionParameterTypeInteger,

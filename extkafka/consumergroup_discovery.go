@@ -46,8 +46,8 @@ func (r *kafkaConsumerGroupDiscovery) Describe() discovery_kit_api.DiscoveryDesc
 func (r *kafkaConsumerGroupDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       kafkaConsumerTargetId,
-		Label:    discovery_kit_api.PluralLabel{One: "Kafka Consumer Group", Other: "Kafka Consumer Groups"},
-		Category: new("kafka"),
+		Label:    discovery_kit_api.PluralLabel{One: "Kafka consumer group", Other: "Kafka consumer groups"},
+		Category: new("Kafka"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(kafkaIcon),
 		Table: discovery_kit_api.Table{

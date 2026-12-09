@@ -71,7 +71,7 @@ var (
 	topic = action_kit_api.ActionParameter{
 		Name:        "topic",
 		Label:       "Topic",
-		Description: new("The Topic to send records to"),
+		Description: new("The topic to send records to."),
 		Type:        action_kit_api.ActionParameterTypeString,
 		Required:    new(true),
 	}
@@ -91,7 +91,7 @@ var (
 	}
 	recordHeaders = action_kit_api.ActionParameter{
 		Name:        "recordHeaders",
-		Label:       "Record Headers",
+		Label:       "Record headers",
 		Description: new("Optional. Kafka record headers to attach to each produced record, specified as key-value pairs."),
 		Type:        action_kit_api.ActionParameterTypeKeyValue,
 	}
@@ -113,7 +113,7 @@ var (
 	}
 	successRate = action_kit_api.ActionParameter{
 		Name:         "successRate",
-		Label:        "Required Success Rate",
+		Label:        "Required success rate",
 		Description:  new("Minimum percentage of records that must be produced without errors for the action to succeed. If the actual success rate drops below this threshold, the experiment fails. Evaluated at the end of the duration."),
 		Type:         action_kit_api.ActionParameterTypePercentage,
 		DefaultValue: new("100"),

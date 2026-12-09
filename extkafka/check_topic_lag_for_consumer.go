@@ -51,7 +51,7 @@ func (m *ConsumerGroupLagCheckAction) NewEmptyState() ConsumerGroupLagCheckState
 func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-lag", kafkaConsumerTargetId),
-		Label:       "Check Topic Lag",
+		Label:       "Check topic lag",
 		Description: "Fail the experiment if consumer lag exceeds a threshold for a specific topic. Lag is the offset difference between the topic's latest offset and the consumer group's committed offset. For consumer group state monitoring (Stable, Dead, etc.), use Check Consumer State instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -60,7 +60,7 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "consumer group name",
+					Label:       "Consumer group name",
 					Description: new("Find consumer group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.consumer-group.name=\"\"",
 				},
@@ -111,7 +111,7 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Consumer Group Lag",
+				Title: "Consumer group lag",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "kafka_consumer_group_lag",
 					From:       "id",
@@ -121,14 +121,14 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
 						{
-							Title: "Under Acceptable Lag",
+							Title: "Under acceptable lag",
 							Color: "success",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherFallback{
 								Type: action_kit_api.ComSteadybitWidgetLineChartGroupMatcherFallback,
 							},
 						},
 						{
-							Title: "Lag Constraint Violated",
+							Title: "Lag constraint violated",
 							Color: "warn",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherKeyEqualsValue{
 								Type:  action_kit_api.ComSteadybitWidgetLineChartGroupMatcherKeyEqualsValue,
