@@ -161,7 +161,7 @@ func TestElectNewLeader_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, fmt.Sprintf("%s.elect-new-leader", kafkaTopicTargetId), desc.Id)
-	assert.Equal(t, "Elect New Partition Leader", desc.Label)
+	assert.Equal(t, "Elect new partition leader", desc.Label)
 	assert.Equal(t, action_kit_api.TimeControlInstantaneous, desc.TimeControl)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)
 	require.NotNil(t, desc.TargetSelection)

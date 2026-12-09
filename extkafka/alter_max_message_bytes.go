@@ -34,7 +34,7 @@ func (k *AlterMessageMaxBytesAttack) NewEmptyState() AlterState {
 func (k *AlterMessageMaxBytesAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.reduce-message-max-bytes", kafkaBrokerTargetId),
-		Label:       "Reduce Message Batch Size",
+		Label:       "Reduce message batch size",
 		Description: "Reduce the broker's message.max.bytes to reject messages exceeding the new size limit. The original value is restored when the attack ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -42,7 +42,7 @@ func (k *AlterMessageMaxBytesAttack) Describe() action_kit_api.ActionDescription
 			TargetType: kafkaBrokerTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "broker node id",
+					Label:       "Broker node ID",
 					Description: new("Find broker by cluster name and id"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.broker.node-id=\"\"",
 				},

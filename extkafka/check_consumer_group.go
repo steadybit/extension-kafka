@@ -55,8 +55,8 @@ func (m *ConsumerGroupCheckAction) NewEmptyState() ConsumerGroupCheckState {
 func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", kafkaConsumerTargetId),
-		Label:       "Check Consumer State",
-		Description: "Monitor consumer group state transitions (Stable, Dead, Rebalancing) during an experiment. For broker-level monitoring, use Check Brokers. For topic partition changes, use Check Partitions.",
+		Label:       "Check consumer state",
+		Description: "Monitor consumer group state transitions (Stable, Dead, Rebalancing) during an experiment. For broker-level monitoring, use Check brokers. For topic partition changes, use Check partitions.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -64,7 +64,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "consumer group name",
+					Label:       "Consumer group name",
 					Description: new("Find consumer group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.consumer-group.name=\"\"",
 				},
@@ -85,7 +85,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "expectedStateList",
-				Label:       "Expected State List",
+				Label:       "Expected state list",
 				Description: new("Which consumer group states to expect. The check succeeds if the group is in any of the selected states. This parameter is specific to consumer group checks — for topic partition checks, use 'expectedChanges' instead."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
@@ -118,7 +118,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State Check Mode",
+				Label:        "State check mode",
 				Description:  new("How the expected state is evaluated. 'All the time': every poll must match. 'At least once': match once during the duration. Note: partition checks use 'changeCheckMode' instead."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
@@ -146,7 +146,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Kafka Consumer Group State",
+				Title: "Kafka consumer group state",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "kafka.consumer-group.name",
 				},
@@ -247,7 +247,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 
 	groups, err := client.DescribeGroups(ctx, state.ConsumerGroupName)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s", state.ConsumerGroupName), err))
 	}
 
 	var group kadm.DescribedGroup
@@ -268,7 +268,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 				if state.FailEarly {
 					// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 					checkError = new(action_kit_api.ActionKitError{
-						Title: fmt.Sprintf("Consumer Group '%s' has state '%s' whereas '%s' is expected.",
+						Title: fmt.Sprintf("Consumer group '%s' has state '%s' whereas '%s' is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState),
@@ -280,7 +280,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 					// Keep the first-seen deviation rather than letting a later one overwrite it.
 					state.DeviationSeen = true
 					if state.DeviationTitle == "" {
-						state.DeviationTitle = fmt.Sprintf("Consumer Group '%s' had state '%s' whereas '%s' is expected.",
+						state.DeviationTitle = fmt.Sprintf("Consumer group '%s' had state '%s' whereas '%s' is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState)
@@ -299,7 +299,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 			}
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Consumer Group '%s' didn't have status '%s' at least once.",
+					Title: fmt.Sprintf("Consumer group '%s' didn't have status '%s' at least once",
 						group.Group,
 						state.ExpectedState),
 					Status: extutil.Ptr(action_kit_api.Failed),

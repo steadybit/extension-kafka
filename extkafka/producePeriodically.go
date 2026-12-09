@@ -37,15 +37,15 @@ func (l *produceMessageActionPeriodically) NewEmptyState() KafkaBrokerAttackStat
 func (l *produceMessageActionPeriodically) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.produce-periodically", kafkaTopicTargetId),
-		Label:       "Produce (Records / s)",
-		Description: "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use Produce (# of Records) instead.",
+		Label:       "Produce (records / s)",
+		Description: "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use Produce (# of records) instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: kafkaTopicTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "topic name",
+					Label:       "Topic name",
 					Description: new("Find topic by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.topic.name=\"\"",
 				},

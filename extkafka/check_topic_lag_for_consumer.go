@@ -51,8 +51,8 @@ func (m *ConsumerGroupLagCheckAction) NewEmptyState() ConsumerGroupLagCheckState
 func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-lag", kafkaConsumerTargetId),
-		Label:       "Check Topic Lag",
-		Description: "Fail the experiment if consumer lag exceeds a threshold for a specific topic. Lag is the offset difference between the topic's latest offset and the consumer group's committed offset. For consumer group state monitoring (Stable, Dead, etc.), use Check Consumer State instead.",
+		Label:       "Check topic lag",
+		Description: "Fail the experiment if consumer lag exceeds a threshold for a specific topic. Lag is the offset difference between the topic's latest offset and the consumer group's committed offset. For consumer group state monitoring (Stable, Dead, etc.), use Check consumer state instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -60,7 +60,7 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "consumer group name",
+					Label:       "Consumer group name",
 					Description: new("Find consumer group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.consumer-group.name=\"\"",
 				},
@@ -111,7 +111,7 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Consumer Group Lag",
+				Title: "Consumer group lag",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "kafka_consumer_group_lag",
 					From:       "id",
@@ -121,14 +121,14 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
 						{
-							Title: "Under Acceptable Lag",
+							Title: "Under acceptable lag",
 							Color: "success",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherFallback{
 								Type: action_kit_api.ComSteadybitWidgetLineChartGroupMatcherFallback,
 							},
 						},
 						{
-							Title: "Lag Constraint Violated",
+							Title: "Lag constraint violated",
 							Color: "warn",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherKeyEqualsValue{
 								Type:  action_kit_api.ComSteadybitWidgetLineChartGroupMatcherKeyEqualsValue,
@@ -224,7 +224,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 
 	lags, err := client.Lag(ctx, state.ConsumerGroupName)
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s. Full response: %v", state.ConsumerGroupName, err), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve consumer groups from Kafka for name %s", state.ConsumerGroupName), err))
 	}
 
 	var groupLag kadm.DescribedGroupLag
@@ -258,7 +258,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 		// check recovers when the lag drops back - consistent with the other fail-early checks.
 		if breaching {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("Consumer Group Lag is higher than the acceptable threshold '%d'.",
+				Title: fmt.Sprintf("Consumer group lag is higher than the acceptable threshold '%d'",
 					state.AcceptableLag),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})
@@ -266,7 +266,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 	} else if completed && state.StateCheckFailed {
 		// Otherwise only report a breach once the step ends (past tense - it may have recovered).
 		checkError = new(action_kit_api.ActionKitError{
-			Title: fmt.Sprintf("Consumer Group Lag was higher at least once than acceptable threshold  '%d'.",
+			Title: fmt.Sprintf("Consumer group lag was higher at least once than the acceptable threshold '%d'",
 				state.AcceptableLag),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})

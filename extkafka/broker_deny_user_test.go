@@ -105,7 +105,7 @@ func TestDenyUser_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, fmt.Sprintf("%s.deny-access", kafkaConsumerTargetId), desc.Id)
-	assert.Equal(t, "Deny Access", desc.Label)
+	assert.Equal(t, "Deny access", desc.Label)
 	assert.Equal(t, action_kit_api.TimeControlExternal, desc.TimeControl)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)
 	require.NotNil(t, desc.TargetSelection)

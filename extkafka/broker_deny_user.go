@@ -40,7 +40,7 @@ func (k *KafkaConsumerDenyAccessAttack) NewEmptyState() KafkaDenyUserState {
 func (k *KafkaConsumerDenyAccessAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.deny-access", kafkaConsumerTargetId),
-		Label:       "Deny Access",
+		Label:       "Deny access",
 		Description: "Block a Kafka user from reading a topic via ACL deny rules on all brokers, simulating authorization failures for consumer groups. Requires Kafka ACL security to be enabled.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -48,7 +48,7 @@ func (k *KafkaConsumerDenyAccessAttack) Describe() action_kit_api.ActionDescript
 			TargetType: kafkaConsumerTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "consumer group name",
+					Label:       "Consumer group name",
 					Description: new("Find consumer group by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.consumer-group.name=\"\"",
 				},

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+
 ## v1.2.34
 
 - build(deps): bump github.com/steadybit/action-kit/go/action_kit_test

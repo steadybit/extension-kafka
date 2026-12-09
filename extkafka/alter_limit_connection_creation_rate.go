@@ -34,7 +34,7 @@ func (k *AlterLimitConnectionCreateRateAttack) NewEmptyState() AlterState {
 func (k *AlterLimitConnectionCreateRateAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.limit-connection-creation", kafkaBrokerTargetId),
-		Label:       "Limit Connection Creation Rate",
+		Label:       "Limit connection creation rate",
 		Description: "Reduce the broker's max.connection.creation.rate to simulate slow acceptance of new client connections. The original value is restored when the attack ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -42,7 +42,7 @@ func (k *AlterLimitConnectionCreateRateAttack) Describe() action_kit_api.ActionD
 			TargetType: kafkaBrokerTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "broker node id",
+					Label:       "Broker node ID",
 					Description: new("Find broker by cluster name and id"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.broker.node-id=\"\"",
 				},

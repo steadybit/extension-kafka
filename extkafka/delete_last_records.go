@@ -42,7 +42,7 @@ func (k *DeleteRecordsAttack) NewEmptyState() DeleteRecordsState {
 func (k *DeleteRecordsAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.delete-records", kafkaTopicTargetId),
-		Label:       "Trigger Delete Records",
+		Label:       "Trigger delete records",
 		Description: "Delete records from topic partitions by advancing the offset, simulating message loss for consumers. Records deleted this way are permanently inaccessible.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -50,7 +50,7 @@ func (k *DeleteRecordsAttack) Describe() action_kit_api.ActionDescription {
 			TargetType: kafkaTopicTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "topic name",
+					Label:       "Topic name",
 					Description: new("Find topic by cluster and name"),
 					Query:       "kafka.cluster.name=\"\" AND kafka.topic.name=\"\"",
 				},
@@ -74,7 +74,7 @@ func (k *DeleteRecordsAttack) Describe() action_kit_api.ActionDescription {
 				}),
 			},
 			{
-				Label:        "X from newest Offset",
+				Label:        "X from newest offset",
 				Description:  new("How many records to keep relative to the newest offset. 0 means advance to the latest offset, skipping all records. 10 means keep the 10 most recent records and delete everything before them. Applied per partition."),
 				Name:         "offset",
 				Type:         action_kit_api.ActionParameterTypeInteger,

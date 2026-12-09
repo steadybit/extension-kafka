@@ -23,8 +23,8 @@ func TestNewProduceMessageActionPeriodically_Describe(t *testing.T) {
 
 	description := action.Describe()
 
-	assert.Equal(t, "Produce (Records / s)", description.Label)
-	assert.Equal(t, "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use Produce (# of Records) instead.", description.Description)
+	assert.Equal(t, "Produce (records / s)", description.Label)
+	assert.Equal(t, "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use Produce (# of records) instead.", description.Description)
 	assert.Equal(t, kafkaTopicTargetId, description.TargetSelection.TargetType)
 }
 
@@ -272,6 +272,6 @@ func TestNewHTTPCheckActionPeriodically_All_Failure(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, stopResult.Metrics)
 	assert.NotNil(t, stopResult.Error)
-	assert.Equal(t, stopResult.Error.Title, "Success Rate (0.00%) was below 100%")
+	assert.Equal(t, stopResult.Error.Title, "Success rate (0.00%) was below 100%")
 	assert.Equal(t, executionRunData.requestSuccessCounter.Load(), uint64(0))
 }

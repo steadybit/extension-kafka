@@ -73,7 +73,7 @@ func TestCheckPartitions_Describe(t *testing.T) {
 	description := action.Describe()
 
 	assert.Equal(t, fmt.Sprintf("%s.check-partitions", kafkaTopicTargetId), description.Id)
-	assert.Equal(t, "Check Partitions", description.Label)
+	assert.Equal(t, "Check partitions", description.Label)
 	assert.Equal(t, action_kit_api.Check, description.Kind)
 	assert.Equal(t, action_kit_api.TimeControlInternal, description.TimeControl)
 	require.NotNil(t, description.TargetSelection)
@@ -306,7 +306,7 @@ func TestCheckPartitions_at_least_once(t *testing.T) {
 		require.NoError(t, err)
 		assert.True(t, result.Completed)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Topic 'steadybit' didn't have the expected changes '[in sync replicas changed]' at least once.", result.Error.Title)
+		assert.Equal(t, "Topic 'steadybit' didn't have the expected changes '[in sync replicas changed]' at least once", result.Error.Title)
 	})
 }
 

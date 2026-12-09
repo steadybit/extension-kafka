@@ -28,8 +28,8 @@ func TestCheckBrokers_Describe(t *testing.T) {
 	response := action.Describe()
 
 	//Then
-	assert.Equal(t, "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use Check Partitions instead. For consumer group state, use Check Consumer State.", response.Description)
-	assert.Equal(t, "Check Brokers", response.Label)
+	assert.Equal(t, "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use Check partitions instead. For consumer group state, use Check consumer state.", response.Description)
+	assert.Equal(t, "Check brokers", response.Label)
 	assert.Equal(t, fmt.Sprintf("%s.check", kafkaBrokerTargetId), response.Id)
 	assert.Equal(t, new("Kafka"), response.Technology)
 	require.NotNil(t, response.TargetSelection)
@@ -331,7 +331,7 @@ func TestCheckBrokers_all_the_time_fails_early(t *testing.T) {
 
 		require.NoError(t, err)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Brokers got an unexpected change 'kafka controller changed' whereas '[kafka broker with downtime]' is expected.", result.Error.Title)
+		assert.Equal(t, "Brokers got an unexpected change 'kafka controller changed' whereas '[kafka broker with downtime]' is expected", result.Error.Title)
 		assert.Equal(t, "warn", cb_metric(t, result)["state"])
 	})
 
@@ -346,7 +346,7 @@ func TestCheckBrokers_all_the_time_fails_early(t *testing.T) {
 
 		require.NoError(t, err)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Brokers got an unexpected change 'No changes' whereas '[kafka broker with downtime]' is expected.", result.Error.Title)
+		assert.Equal(t, "Brokers got an unexpected change 'No changes' whereas '[kafka broker with downtime]' is expected", result.Error.Title)
 	})
 
 	t.Run("on any change when no change is expected", func(t *testing.T) {
@@ -357,7 +357,7 @@ func TestCheckBrokers_all_the_time_fails_early(t *testing.T) {
 
 		require.NoError(t, err)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Brokers got an unexpected change '[kafka broker with downtime]' whereas 'No changes' is expected.", result.Error.Title)
+		assert.Equal(t, "Brokers got an unexpected change '[kafka broker with downtime]' whereas 'No changes' is expected", result.Error.Title)
 		assert.Equal(t, "danger", cb_metric(t, result)["state"])
 	})
 }
@@ -403,7 +403,7 @@ func TestCheckBrokers_at_least_once_fails_at_the_end_without_the_expected_change
 	require.NoError(t, err)
 	assert.True(t, result.Completed)
 	require.NotNil(t, result.Error)
-	assert.Equal(t, "Brokers didn't get the expected changes '[kafka controller changed]' at least once.", result.Error.Title)
+	assert.Equal(t, "Brokers didn't get the expected changes '[kafka controller changed]' at least once", result.Error.Title)
 }
 
 func TestCheckBrokers_status_errors(t *testing.T) {

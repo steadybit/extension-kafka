@@ -20,28 +20,32 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 			if len(rangeParts) != 2 {
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Invalid status code range '%s'. Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'", code),
+					Title:  fmt.Sprintf("Invalid status code range '%s'", code),
+					Detail: new("Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'."),
 				}
 			}
 			startCode, err := strconv.Atoi(rangeParts[0])
 			if err != nil {
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Invalid status code range '%s'. Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'", code),
+					Title:  fmt.Sprintf("Invalid status code range '%s'", code),
+					Detail: new("Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'."),
 				}
 			}
 			endCode, err := strconv.Atoi(rangeParts[1])
 			if err != nil {
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Invalid status code range '%s'. Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'", code),
+					Title:  fmt.Sprintf("Invalid status code range '%s'", code),
+					Detail: new("Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'."),
 				}
 			}
 			for i := startCode; i <= endCode; i++ {
 				if i < 100 || i > 599 {
 					log.Warn().Msgf("Invalid status code '%d'", i)
 					return nil, &action_kit_api.ActionKitError{
-						Title: fmt.Sprintf("Invalid status code '%d'. Status code should be between 100 and 599.", i),
+						Title:  fmt.Sprintf("Invalid status code '%d'", i),
+						Detail: new("Status code should be between 100 and 599."),
 					}
 				}
 				result = append(result, i)
@@ -50,20 +54,22 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 			if len(code) == 0 {
 				log.Error().Msgf("Invalid status code '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
-					Title: "Status code is required.",
+					Title: "Status code is required",
 				}
 			}
 			parsed, err := strconv.Atoi(code)
 			if err != nil {
 				log.Error().Msgf("Invalid status code '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Invalid status code '%s'. Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'", code),
+					Title:  fmt.Sprintf("Invalid status code '%s'", code),
+					Detail: new("Please use '-' for ranges and ';' for enumerations. Example: '200-399;429'."),
 				}
 			}
 			if parsed < 100 || parsed > 599 {
 				log.Error().Msgf("Invalid status code '%d'", parsed)
 				return nil, &action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Invalid status code '%d'. Status code should be between 100 and 599.", parsed),
+					Title:  fmt.Sprintf("Invalid status code '%d'", parsed),
+					Detail: new("Status code should be between 100 and 599."),
 				}
 			}
 			result = append(result, parsed)

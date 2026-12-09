@@ -17,7 +17,7 @@ The extension-kafka is using these capacities, thus may need elevated rights on 
 
 ## Configuration
 
-### Single Cluster Configuration
+### Single cluster configuration
 
 For connecting to a single Kafka cluster, use the following configuration:
 
@@ -36,13 +36,13 @@ For connecting to a single Kafka cluster, use the following configuration:
 | `STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES_TOPICS`          | `discovery.attributes.excludes.topic`    | List of Broker Attributes which will be excluded during discovery. Checked by key equality and supporting trailing "*"                  | no       |         |
 | `STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES_CONSUMER_GROUPS` | `discovery.attributes.excludes.consumer` | List of Broker Attributes which will be excluded during discovery. Checked by key equality and supporting trailing "*"                  | no       |         |
 
-### Multi-Cluster Configuration
+### Multi-cluster configuration
 
 The extension supports connecting to multiple Kafka clusters simultaneously. When using multi-cluster configuration, all clusters are discovered in parallel and each target includes a `kafka.cluster.name` attribute to identify which cluster it belongs to.
 
 **Important:** When `kafka.clusters` is defined, the single-cluster configuration (`kafka.seedBrokers`, `kafka.auth.*`) is ignored.
 
-#### Helm Values
+#### Helm values
 
 Configure multiple clusters using the `kafka.clusters` array:
 
@@ -65,7 +65,7 @@ kafka:
         existingSecret: "staging-kafka-secret"      # Optional: use existing K8s secret (must also contain seedBrokers)
 ```
 
-#### Using Existing Secrets
+#### Using existing secrets
 
 Instead of passing credentials as Helm values, you can reference an existing Kubernetes secret via `kafka.auth.existingSecret` (single cluster) or `kafka.clusters[].auth.existingSecret` (multi-cluster). The chart then skips creating its own secret and reads every setting from the referenced one.
 
@@ -103,7 +103,7 @@ stringData:
   certKeyFile: ""
 ```
 
-#### Environment Variables (Alternative)
+#### Environment variables (alternative)
 
 Multi-cluster configuration can also be done via indexed environment variables. Replace `X` with the cluster index (0, 1, 2, ...):
 
@@ -248,7 +248,7 @@ information.
 
 ---
 
-### Steps to Generate PEM Files
+### Steps to generate PEM files
 
 1. **Export the CA Certificate (`ca-cert.pem`)**
 	 Extract the CA certificate from the truststore using the following command:
@@ -334,7 +334,7 @@ keytool -list -v -keystore kafka.truststore.jks -storepass <truststore-password>
 	 certificate.
 3. Always use strong passwords for your keystore, truststore, and PKCS12 files.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 
