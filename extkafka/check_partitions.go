@@ -68,7 +68,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-partitions", kafkaTopicTargetId),
 		Label:       "Check partitions",
-		Description: "Monitor topic partition changes (leader elections, replica and in-sync-replica changes, offline replicas) during an experiment. Uses 'changeCheckMode' and 'expectedChanges' parameters — not 'stateCheckMode' (that belongs to Check Consumer State).",
+		Description: "Monitor topic partition changes (leader elections, replica and in-sync-replica changes, offline replicas) during an experiment. Uses 'changeCheckMode' and 'expectedChanges' parameters — not 'stateCheckMode' (that belongs to Check consumer state).",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
