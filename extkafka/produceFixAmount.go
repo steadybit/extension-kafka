@@ -38,8 +38,8 @@ func (l *produceMessageActionFixedAmount) NewEmptyState() KafkaBrokerAttackState
 func (l *produceMessageActionFixedAmount) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.produce-fixed-amount", kafkaTopicTargetId),
-		Label:       "Produce (# of records)",
-		Description: "Produce a fixed total number of records to a topic, distributed evenly across the duration. For rate-based production (records/second), use \"Produce (records / s)\" instead.",
+		Label:       "Produce total records",
+		Description: "Produce a fixed total number of records to a topic, distributed evenly across the duration. For rate-based production (records/second), use \"Produce records per second\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{

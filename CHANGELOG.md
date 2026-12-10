@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the produce actions are named "Produce records per second" and "Produce total records", so the rate and the total are easier to tell apart
 - fix: check and produce action descriptions name the related actions by their labels in double quotes
 - fix: hints and error details state the fact or the next step directly, without "please"
 - fix: texts quote values and labels with double quotes instead of single quotes
