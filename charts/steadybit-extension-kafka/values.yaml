@@ -32,7 +32,7 @@ kafka:
     useTLS: ""
 
   # -- Multi-cluster configuration. When defined, the legacy single-cluster config above is ignored.
-  # Each cluster requires a unique 'name' field which is used as the cluster identifier in the Steadybit UI.
+  # Each cluster requires a unique "name" field which is used as the cluster identifier in the Steadybit UI.
   # Example:
   # clusters:
   #   - name: production
