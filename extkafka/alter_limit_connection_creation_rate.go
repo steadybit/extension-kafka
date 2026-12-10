@@ -49,7 +49,7 @@ func (k *AlterLimitConnectionCreateRateAttack) Describe() action_kit_api.ActionD
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("Resource"),
 		TimeControl: action_kit_api.TimeControlExternal,
 		Kind:        action_kit_api.Attack,
 		Parameters: []action_kit_api.ActionParameter{

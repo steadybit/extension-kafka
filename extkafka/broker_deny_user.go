@@ -55,7 +55,7 @@ func (k *KafkaConsumerDenyAccessAttack) Describe() action_kit_api.ActionDescript
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("State"),
 		TimeControl: action_kit_api.TimeControlExternal,
 		Kind:        action_kit_api.Attack,
 		Parameters: []action_kit_api.ActionParameter{

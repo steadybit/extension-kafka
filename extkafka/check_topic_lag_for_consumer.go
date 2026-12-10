@@ -67,7 +67,7 @@ func (m *ConsumerGroupLagCheckAction) Describe() action_kit_api.ActionDescriptio
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{

@@ -61,7 +61,7 @@ func (l *produceMessageActionFixedAmount) Describe() action_kit_api.ActionDescri
 
 		// Technology for the targets to appear in
 		Technology: new("Kafka"),
-		Category:   new("Kafka"),
+		Category:   new("Load"),
 
 		// To clarify the purpose of the action:
 		//   Check: Will perform checks on the targets

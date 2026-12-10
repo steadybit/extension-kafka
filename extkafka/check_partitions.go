@@ -83,7 +83,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{

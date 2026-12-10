@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: actions are grouped into the categories "Monitoring", "Resource", "State" and "Load" instead of one "Kafka" group
 - fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Table name")
 - fix: "Trigger delete records" is now "Trigger record deletion", and its run message reads naturally
 - fix: the consumer group check's "State check mode" is called "Check mode", like in the monitoring checks

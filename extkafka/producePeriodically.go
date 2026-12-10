@@ -58,7 +58,7 @@ func (l *produceMessageActionPeriodically) Describe() action_kit_api.ActionDescr
 		//	},
 		//}),
 		Technology: new("Kafka"),
-		Category:   new("Kafka"),
+		Category:   new("Load"),
 		// To clarify the purpose of the action:
 		//   Check: Will perform checks on the targets
 		Kind: action_kit_api.Attack,
