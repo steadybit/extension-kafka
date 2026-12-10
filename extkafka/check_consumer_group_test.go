@@ -28,7 +28,7 @@ func TestCheckConsumerGroup_Describe(t *testing.T) {
 	response := action.Describe()
 
 	//Then
-	assert.Equal(t, "Monitor consumer group state transitions (Stable, Dead, Rebalancing) during an experiment. For broker-level monitoring, use Check brokers. For topic partition changes, use Check partitions.", response.Description)
+	assert.Equal(t, "Monitor consumer group state transitions (Stable, Dead, Rebalancing) during an experiment. For broker-level monitoring, use \"Check brokers\". For topic partition changes, use \"Check partitions\".", response.Description)
 	assert.Equal(t, "Check consumer state", response.Label)
 	assert.Equal(t, kafkaConsumerTargetId, response.TargetSelection.TargetType)
 	assert.Equal(t, fmt.Sprintf("%s.check", kafkaConsumerTargetId), response.Id)

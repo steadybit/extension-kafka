@@ -39,7 +39,7 @@ func (l *produceMessageActionFixedAmount) Describe() action_kit_api.ActionDescri
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.produce-fixed-amount", kafkaTopicTargetId),
 		Label:       "Produce (# of records)",
-		Description: "Produce a fixed total number of records to a topic, distributed evenly across the duration. For rate-based production (records/second), use Produce (records / s) instead.",
+		Description: "Produce a fixed total number of records to a topic, distributed evenly across the duration. For rate-based production (records/second), use \"Produce (records / s)\" instead.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{

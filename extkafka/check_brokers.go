@@ -63,7 +63,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", kafkaBrokerTargetId),
 		Label:       "Check brokers",
-		Description: "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use Check partitions instead. For consumer group state, use Check consumer state.",
+		Description: "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use \"Check partitions\" instead. For consumer group state, use \"Check consumer state\".",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
