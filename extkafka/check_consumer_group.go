@@ -86,7 +86,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "expectedStateList",
 				Label:       "Expected state list",
-				Description: new("Which consumer group states to expect. The check succeeds if the group is in any of the selected states. This parameter is specific to consumer group checks — for topic partition checks, use 'expectedChanges' instead."),
+				Description: new("Which consumer group states to expect. The check succeeds if the group is in any of the selected states. This parameter is specific to consumer group checks — for topic partition checks, use \"Expected changes\" instead."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
@@ -119,7 +119,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "stateCheckMode",
 				Label:        "Check mode",
-				Description:  new("How the expected state is evaluated. 'All the time': every poll must match. 'At least once': match once during the duration. Note: partition checks use 'changeCheckMode' instead."),
+				Description:  new("How the expected state is evaluated. \"All the time\": every poll must match. \"At least once\": match once during the duration. Note: partition checks use \"Change check mode\" instead."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -137,7 +137,7 @@ func (m *ConsumerGroupCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -268,7 +268,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 				if state.FailEarly {
 					// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 					checkError = new(action_kit_api.ActionKitError{
-						Title: fmt.Sprintf("Consumer group '%s' has state '%s' whereas '%s' is expected",
+						Title: fmt.Sprintf("Consumer group \"%s\" has state \"%s\" whereas \"%s\" is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState),
@@ -280,7 +280,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 					// Keep the first-seen deviation rather than letting a later one overwrite it.
 					state.DeviationSeen = true
 					if state.DeviationTitle == "" {
-						state.DeviationTitle = fmt.Sprintf("Consumer group '%s' had state '%s' whereas '%s' is expected",
+						state.DeviationTitle = fmt.Sprintf("Consumer group \"%s\" had state \"%s\" whereas \"%s\" is expected",
 							group.Group,
 							group.State,
 							state.ExpectedState)
@@ -299,7 +299,7 @@ func ConsumerGroupCheckStatus(ctx context.Context, state *ConsumerGroupCheckStat
 			}
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Consumer group '%s' didn't have status '%s' at least once",
+					Title: fmt.Sprintf("Consumer group \"%s\" didn't have status \"%s\" at least once",
 						group.Group,
 						state.ExpectedState),
 					Status: extutil.Ptr(action_kit_api.Failed),

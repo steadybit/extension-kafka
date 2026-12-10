@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: texts quote values and labels with double quotes instead of single quotes
 - fix: actions are grouped into the categories "Monitoring", "Resource", "State" and "Load" instead of one "Kafka" group
 - fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Table name")
 - fix: "Trigger delete records" is now "Trigger record deletion", and its run message reads naturally

@@ -231,7 +231,7 @@ func RegisterCluster(clusterName string, clusterID string, clusterConfig *Cluste
 
 	clusterConfig.ClusterID = clusterID
 	if _, exists := Config.Clusters[clusterName]; exists {
-		return fmt.Errorf("duplicate cluster name '%s' detected (from CLUSTER_%d)", clusterName, index)
+		return fmt.Errorf("duplicate cluster name \"%s\" detected (from CLUSTER_%d)", clusterName, index)
 	}
 
 	Config.Clusters[clusterName] = clusterConfig

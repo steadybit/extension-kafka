@@ -140,13 +140,13 @@ func (f kafkaBrokerElectNewLeaderAttack) Start(ctx context.Context, state *Kafka
 			if result.Err != nil {
 				messages = append(messages, action_kit_api.Message{
 					Level:   extutil.Ptr(action_kit_api.Warn),
-					Message: fmt.Sprintf("Error while electing leader for topic '%s', partition %d, error is: %s", t, partition, result.Err.Error()),
+					Message: fmt.Sprintf("Error while electing leader for topic \"%s\", partition %d, error is: %s", t, partition, result.Err.Error()),
 				})
-				errs = append(errs, fmt.Errorf("error while electing leader for topic '%s', partition %d, error is: %s", t, partition, result.Err.Error()))
+				errs = append(errs, fmt.Errorf("error while electing leader for topic \"%s\", partition %d, error is: %s", t, partition, result.Err.Error()))
 			} else {
 				messages = append(messages, action_kit_api.Message{
 					Level:   extutil.Ptr(action_kit_api.Info),
-					Message: fmt.Sprintf("Successfully elected leader for topic '%s', partition %d.", t, partition),
+					Message: fmt.Sprintf("Successfully elected leader for topic \"%s\", partition %d.", t, partition),
 				})
 			}
 		}

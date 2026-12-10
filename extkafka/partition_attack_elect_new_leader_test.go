@@ -213,7 +213,7 @@ func TestElectNewLeader_Start_reassigns_and_elects(t *testing.T) {
 	assert.Nil(t, result.Error)
 	require.NotNil(t, result.Messages)
 	require.Len(t, *result.Messages, 1)
-	assert.Equal(t, "Successfully elected leader for topic 'steadybit', partition 1.", (*result.Messages)[0].Message)
+	assert.Equal(t, "Successfully elected leader for topic \"steadybit\", partition 1.", (*result.Messages)[0].Message)
 	assert.Equal(t, action_kit_api.Info, *(*result.Messages)[0].Level)
 
 	fake.mu.Lock()

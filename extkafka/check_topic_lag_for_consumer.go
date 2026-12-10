@@ -258,7 +258,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 		// check recovers when the lag drops back - consistent with the other fail-early checks.
 		if breaching {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("Consumer group lag is higher than the acceptable threshold '%d'",
+				Title: fmt.Sprintf("Consumer group lag is higher than the acceptable threshold \"%d\"",
 					state.AcceptableLag),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})
@@ -266,7 +266,7 @@ func ConsumerGroupLagCheckStatus(ctx context.Context, state *ConsumerGroupLagChe
 	} else if completed && state.StateCheckFailed {
 		// Otherwise only report a breach once the step ends (past tense - it may have recovered).
 		checkError = new(action_kit_api.ActionKitError{
-			Title: fmt.Sprintf("Consumer group lag was higher at least once than the acceptable threshold '%d'",
+			Title: fmt.Sprintf("Consumer group lag was higher at least once than the acceptable threshold \"%d\"",
 				state.AcceptableLag),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		})
