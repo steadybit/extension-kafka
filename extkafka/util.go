@@ -21,7 +21,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
 					Title:  fmt.Sprintf("Invalid status code range \"%s\"", code),
-					Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
+					Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
 				}
 			}
 			startCode, err := strconv.Atoi(rangeParts[0])
@@ -29,7 +29,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
 					Title:  fmt.Sprintf("Invalid status code range \"%s\"", code),
-					Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
+					Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
 				}
 			}
 			endCode, err := strconv.Atoi(rangeParts[1])
@@ -37,7 +37,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 				log.Warn().Msgf("Invalid status code range '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
 					Title:  fmt.Sprintf("Invalid status code range \"%s\"", code),
-					Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
+					Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
 				}
 			}
 			for i := startCode; i <= endCode; i++ {
@@ -62,7 +62,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]int, *action_kit_api.Act
 				log.Error().Msgf("Invalid status code '%s'", code)
 				return nil, &action_kit_api.ActionKitError{
 					Title:  fmt.Sprintf("Invalid status code \"%s\"", code),
-					Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
+					Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\"."),
 				}
 			}
 			if parsed < 100 || parsed > 599 {

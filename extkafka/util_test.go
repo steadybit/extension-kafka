@@ -49,7 +49,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200-",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code range \"200-\"", Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code range \"200-\"", Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\".")},
 		},
 		{
 			name: "Should return error if invalid status code range",
@@ -57,7 +57,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200-;209",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code range \"200-\"", Detail: new("Please use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code range \"200-\"", Detail: new("Use \"-\" for ranges and \";\" for enumerations. Example: \"200-399;429\".")},
 		},
 		{
 			name: "Should return error if invalid status code range",
