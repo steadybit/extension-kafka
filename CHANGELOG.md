@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: "Trigger delete records" is now "Trigger record deletion", and its run message reads naturally
 - fix: the consumer group check's "State check mode" is called "Check mode", like in the monitoring checks
 - fix: wording of the deny access message
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)

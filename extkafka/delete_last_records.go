@@ -42,7 +42,7 @@ func (k *DeleteRecordsAttack) NewEmptyState() DeleteRecordsState {
 func (k *DeleteRecordsAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.delete-records", kafkaTopicTargetId),
-		Label:       "Trigger delete records",
+		Label:       "Trigger record deletion",
 		Description: "Delete records from topic partitions by advancing the offset, simulating message loss for consumers. Records deleted this way are permanently inaccessible.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
@@ -158,7 +158,7 @@ func (k *DeleteRecordsAttack) Start(ctx context.Context, state *DeleteRecordsSta
 		if len(errs) > 0 {
 			return nil, errors.Join(errs...)
 		}
-		logMessages = append(logMessages, fmt.Sprintf("Trigger delete records for topic %s for partition %v, moving offset at %d", state.TopicName, partition, newOffset))
+		logMessages = append(logMessages, fmt.Sprintf("Deleting records of topic %s, partition %v: moving the offset to %d", state.TopicName, partition, newOffset))
 	}
 
 	return &action_kit_api.StartResult{
