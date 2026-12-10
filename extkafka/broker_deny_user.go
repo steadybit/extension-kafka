@@ -148,7 +148,7 @@ func (k *KafkaConsumerDenyAccessAttack) Start(ctx context.Context, state *KafkaD
 	return &action_kit_api.StartResult{
 		Messages: &[]action_kit_api.Message{{
 			Level:   extutil.Ptr(action_kit_api.Info),
-			Message: fmt.Sprintf("Deny access for consumer group  %s for every broker hosts", state.ConsumerGroup),
+			Message: fmt.Sprintf("Deny access for consumer group %s on every broker host", state.ConsumerGroup),
 		}},
 	}, nil
 
