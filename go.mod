@@ -16,7 +16,7 @@ require (
 	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1
 	github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0
 	github.com/steadybit/event-kit/go/event_kit_api v1.6.4
-	github.com/steadybit/extension-kit v1.13.3
+	github.com/steadybit/extension-kit v1.13.4
 	github.com/stretchr/testify v1.12.1
 	github.com/twmb/franz-go v1.22.4
 	github.com/twmb/franz-go/pkg/kadm v1.20.1
