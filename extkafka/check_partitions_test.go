@@ -232,7 +232,7 @@ func TestCheckPartitions_all_the_time_fails_early_on_an_unexpected_change(t *tes
 	require.NoError(t, err)
 	require.NotNil(t, result.Error)
 	assert.Equal(t, action_kit_api.Failed, *result.Error.Status)
-	assert.Contains(t, result.Error.Title, "Topic 'steadybit' has an unexpected change 'leader changed'")
+	assert.Contains(t, result.Error.Title, "Topic \"steadybit\" has an unexpected change \"leader changed\"")
 	assert.False(t, result.Completed)
 }
 
@@ -251,7 +251,7 @@ func TestCheckPartitions_all_the_time_fails_at_the_end_with_the_first_deviation(
 	assert.Nil(t, result.Error, "the step is not over yet")
 	assert.True(t, state.DeviationSeen)
 	firstTitle := state.DeviationTitle
-	assert.Contains(t, firstTitle, "had an unexpected change 'leader changed'")
+	assert.Contains(t, firstTitle, "had an unexpected change \"leader changed\"")
 
 	state.PreviousInSyncReplicas[1] = []int32{996}
 	_, err = TopicCheckStatus(t.Context(), state)
@@ -306,7 +306,7 @@ func TestCheckPartitions_at_least_once(t *testing.T) {
 		require.NoError(t, err)
 		assert.True(t, result.Completed)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Topic 'steadybit' didn't have the expected changes '[in sync replicas changed]' at least once", result.Error.Title)
+		assert.Equal(t, "Topic \"steadybit\" didn't have the expected changes \"[in sync replicas changed]\" at least once", result.Error.Title)
 	})
 }
 

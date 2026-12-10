@@ -68,7 +68,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check-partitions", kafkaTopicTargetId),
 		Label:       "Check partitions",
-		Description: "Monitor topic partition changes (leader elections, replica and in-sync-replica changes, offline replicas) during an experiment. Uses 'changeCheckMode' and 'expectedChanges' parameters — not 'stateCheckMode' (that belongs to Check consumer state).",
+		Description: "Monitor topic partition changes (leader elections, replica and in-sync-replica changes, offline replicas) during an experiment. Uses the \"Change check mode\" and \"Expected changes\" parameters — not \"Check mode\" (that belongs to \"Check consumer state\").",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -83,7 +83,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
@@ -98,7 +98,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "expectedChanges",
 				Label:       "Expected changes",
-				Description: new("Which partition-level changes to watch for. If left empty, any partition change triggers the check. This parameter is specific to partition checks — consumer group checks use 'expectedStateList' instead."),
+				Description: new("Which partition-level changes to watch for. If left empty, any partition change triggers the check. This parameter is specific to partition checks — consumer group checks use \"Expected state list\" instead."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
@@ -123,7 +123,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "changeCheckMode",
 				Label:        "Change check mode",
-				Description:  new("How the expected changes are evaluated. 'All the time' means every poll must detect the change. 'At least once' means the change must be observed at least once during the duration."),
+				Description:  new("How the expected changes are evaluated. \"All the time\" means every poll must detect the change. \"At least once\" means the change must be observed at least once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -141,7 +141,7 @@ func (m *PartitionsCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -322,7 +322,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 					if state.FailEarly {
 						// Fail as soon as a deviating change is observed (present tense - it is deviating now).
 						checkError = new(action_kit_api.ActionKitError{
-							Title: fmt.Sprintf("Topic '%s' has an unexpected change '%s' whereas '%s' is expected",
+							Title: fmt.Sprintf("Topic \"%s\" has an unexpected change \"%s\" whereas \"%s\" is expected",
 								state.TopicName,
 								c,
 								state.ExpectedChanges),
@@ -335,7 +335,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 						// Keep the first-seen deviation rather than letting a later one overwrite it.
 						state.DeviationSeen = true
 						if state.DeviationTitle == "" {
-							state.DeviationTitle = fmt.Sprintf("Topic '%s' had an unexpected change '%s' whereas '%s' is expected",
+							state.DeviationTitle = fmt.Sprintf("Topic \"%s\" had an unexpected change \"%s\" whereas \"%s\" is expected",
 								state.TopicName,
 								c,
 								state.ExpectedChanges)
@@ -360,7 +360,7 @@ func TopicCheckStatus(ctx context.Context, state *PartitionsCheckState) (*action
 
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Topic '%s' didn't have the expected changes '%s' at least once",
+					Title: fmt.Sprintf("Topic \"%s\" didn't have the expected changes \"%s\" at least once",
 						state.TopicName,
 						state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),

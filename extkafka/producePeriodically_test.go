@@ -23,8 +23,8 @@ func TestNewProduceMessageActionPeriodically_Describe(t *testing.T) {
 
 	description := action.Describe()
 
-	assert.Equal(t, "Produce (records / s)", description.Label)
-	assert.Equal(t, "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use Produce (# of records) instead.", description.Description)
+	assert.Equal(t, "Produce records per second", description.Label)
+	assert.Equal(t, "Produce records to a topic at a constant rate (records per second) for the attack duration. For producing a fixed total number of records, use \"Produce total records\" instead.", description.Description)
 	assert.Equal(t, kafkaTopicTargetId, description.TargetSelection.TargetType)
 }
 

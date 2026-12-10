@@ -63,7 +63,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", kafkaBrokerTargetId),
 		Label:       "Check brokers",
-		Description: "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use Check partitions instead. For consumer group state, use Check consumer state.",
+		Description: "Monitor broker-level changes such as controller elections and broker downtime during an experiment. For topic partition changes, use \"Check partitions\" instead. For consumer group state, use \"Check consumer state\".",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(kafkaIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -71,14 +71,14 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By cluster name",
+					Label:       "Cluster name",
 					Description: new("Find brokers by cluster name"),
 					Query:       "kafka.cluster.name=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Kafka"),
-		Category:    new("Kafka"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
@@ -110,7 +110,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "changeCheckMode",
 				Label:        "Change check mode",
-				Description:  new("How the expected changes are evaluated. 'All the time' means every poll must detect the change. 'At least once' means the change must be observed at least once during the duration."),
+				Description:  new("How the expected changes are evaluated. \"All the time\" means every poll must detect the change. \"At least once\" means the change must be observed at least once during the duration."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -128,7 +128,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating change is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -294,13 +294,13 @@ func BrokerCheckStatus(ctx context.Context, state *CheckBrokersState) (*action_k
 		if state.StateCheckMode == stateCheckModeAllTheTime {
 			for _, c := range keys {
 				if !slices.Contains(state.ExpectedChanges, c) {
-					recordDeviation(fmt.Sprintf("Brokers got an unexpected change '%s' whereas '%s' is expected",
+					recordDeviation(fmt.Sprintf("Brokers got an unexpected change \"%s\" whereas \"%s\" is expected",
 						c,
 						state.ExpectedChanges))
 				}
 			}
 			if len(changes) == 0 {
-				recordDeviation(fmt.Sprintf("Brokers got an unexpected change '%v' whereas '%s' is expected",
+				recordDeviation(fmt.Sprintf("Brokers got an unexpected change \"%v\" whereas \"%s\" is expected",
 					"No changes",
 					state.ExpectedChanges))
 			}
@@ -313,7 +313,7 @@ func BrokerCheckStatus(ctx context.Context, state *CheckBrokersState) (*action_k
 
 			if completed && !state.StateCheckSuccess {
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Brokers didn't get the expected changes '%s' at least once",
+					Title: fmt.Sprintf("Brokers didn't get the expected changes \"%s\" at least once",
 						state.ExpectedChanges),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
@@ -321,7 +321,7 @@ func BrokerCheckStatus(ctx context.Context, state *CheckBrokersState) (*action_k
 		}
 	} else {
 		if len(changes) > 0 {
-			recordDeviation(fmt.Sprintf("Brokers got an unexpected change '%v' whereas '%s' is expected",
+			recordDeviation(fmt.Sprintf("Brokers got an unexpected change \"%v\" whereas \"%s\" is expected",
 				keys,
 				"No changes"))
 		}

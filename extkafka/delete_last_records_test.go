@@ -75,7 +75,7 @@ func TestDeleteRecords_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, kafkaTopicTargetId+".delete-records", desc.Id)
-	assert.Equal(t, "Trigger delete records", desc.Label)
+	assert.Equal(t, "Trigger record deletion", desc.Label)
 	assert.Equal(t, action_kit_api.TimeControlInstantaneous, desc.TimeControl)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)
 	require.NotNil(t, desc.TargetSelection)
@@ -129,7 +129,7 @@ func TestDeleteRecords_Start_deletes_all_but_the_newest_records(t *testing.T) {
 	assert.Equal(t, map[int32]int64{0: 7, 1: 0}, dl_startOffsets(t, brokers), "partition 0 keeps its 3 newest records, partition 1 is untouched")
 	require.NotNil(t, result)
 	require.Len(t, *result.Messages, 1)
-	assert.Equal(t, fmt.Sprintf("Trigger delete records for topic %s for partition 0, moving offset at 7", dl_topic), (*result.Messages)[0].Message)
+	assert.Equal(t, fmt.Sprintf("Deleting records of topic %s, partition 0: moving the offset to 7", dl_topic), (*result.Messages)[0].Message)
 }
 
 func TestDeleteRecords_Start_deletes_everything_with_offset_zero_and_never_goes_below_zero(t *testing.T) {
