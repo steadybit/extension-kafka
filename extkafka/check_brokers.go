@@ -71,7 +71,7 @@ func (m *CheckBrokersAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By cluster name",
+					Label:       "Cluster name",
 					Description: new("Find brokers by cluster name"),
 					Query:       "kafka.cluster.name=\"\"",
 				},
