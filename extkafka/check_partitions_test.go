@@ -310,7 +310,7 @@ func TestCheckPartitions_at_least_once(t *testing.T) {
 	})
 }
 
-func TestCheckPartitions_unknown_topic_reports_no_changes(t *testing.T) {
+func TestCheckPartitions_unknown_topic_fails(t *testing.T) {
 	cp_newCluster(t)
 	state := &PartitionsCheckState{
 		TopicName:               "does-not-exist",
@@ -327,9 +327,10 @@ func TestCheckPartitions_unknown_topic_reports_no_changes(t *testing.T) {
 
 	result, err := TopicCheckStatus(t.Context(), state)
 
-	require.NoError(t, err)
+	assert.Nil(t, result)
+	assert.ErrorContains(t, err, "Failed to describe topic does-not-exist in Kafka")
+	assert.ErrorContains(t, err, "UNKNOWN_TOPIC_OR_PARTITION")
 	assert.Empty(t, state.PreviousLeader)
-	assert.Equal(t, "info", cp_metric(t, result)["state"])
 }
 
 func TestCheckPartitions_status_errors(t *testing.T) {

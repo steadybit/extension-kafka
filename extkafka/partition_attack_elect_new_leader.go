@@ -10,7 +10,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-kafka/config"
@@ -108,15 +107,20 @@ func (f kafkaBrokerElectNewLeaderAttack) Start(ctx context.Context, state *Kafka
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve topics from Kafka for name %s", state.Topic), err))
 	}
 
-	var topicDetail kadm.TopicDetail
 	if len(topics.Sorted()) == 0 {
-		log.Err(err).Msgf("No topic with that name %s.", state.Topic)
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Topic %s not found in Kafka.", state.Topic), nil))
 	} else if len(topics.Sorted()) > 1 {
-		log.Err(err).Msgf("More than 1 topic with that name %s.", state.Topic)
-	} else {
-		topicDetail = topics.Sorted()[0]
+		return nil, new(extension_kit.ToError(fmt.Sprintf("More than one topic found in Kafka for name %s.", state.Topic), nil))
 	}
-	partition := topicDetail.Partitions[state.Partition]
+	topicDetail := topics.Sorted()[0]
+	// Kafka answers an unknown topic with one entry carrying UNKNOWN_TOPIC_OR_PARTITION.
+	if topicDetail.Err != nil {
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to describe topic %s in Kafka: %s", state.Topic, topicDetail.Err.Error()), topicDetail.Err))
+	}
+	partition, ok := topicDetail.Partitions[state.Partition]
+	if !ok {
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Partition %d not found in topic %s.", state.Partition, state.Topic), nil))
+	}
 
 	assignment := kadm.AlterPartitionAssignmentsReq{}
 	assignment.Assign(state.Topic, state.Partition, relegateLeader(partition.Replicas, partition.ISR, partition.Leader))
