@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: "Check consumer state", "Check partitions" and "Check topic lag" fail with an error when the consumer group or topic does not exist or the name matches more than one, instead of passing without data
+- fix: "Elect new partition leader" fails with an error for an unknown topic or partition, instead of continuing with empty data
 - fix: the produce actions are named "Produce records per second" and "Produce total records", so the rate and the total are easier to tell apart
 - fix: check and produce action descriptions name the related actions by their labels in double quotes
 - fix: hints and error details state the fact or the next step directly, without "please"
