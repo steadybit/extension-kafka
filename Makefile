@@ -58,7 +58,7 @@ endif
 e2e-test:
 ifdef E2E_RUNTIMES
 	go test -race -vet=off -timeout 30m -v -run '^$(E2E_RUNTIMES)$$' ./e2e/...
-	mv e2e/e2e-coverage-docker.out e2e/e2e-coverage-$(E2E_RUNTIMES).out
+	mv e2e/e2e-coverage-containerd.out e2e/e2e-coverage-$(E2E_RUNTIMES).out
 else
 	go test -race -vet=off -timeout 30m -v ./e2e/...
 endif
