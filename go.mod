@@ -22,7 +22,7 @@ require (
 	github.com/twmb/franz-go/pkg/kadm v1.20.1
 	github.com/twmb/franz-go/pkg/kfake v0.0.0-20250711145744-a849b8be17b7
 	github.com/twmb/franz-go/pkg/kmsg v1.15.3
-	k8s.io/api v0.37.3
+	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
 )
 
