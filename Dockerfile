@@ -45,6 +45,8 @@ LABEL "steadybit.com.discovery-disabled"="true"
 LABEL "version"="${VERSION}"
 LABEL "revision"="${REVISION}"
 RUN echo "$VERSION" > /version.txt && echo "$REVISION" > /revision.txt
+# The CI passes the build date as APT_REFRESH, so rebuilding the same commit on a later day refreshes the OS packages.
+ARG APT_REFRESH
 RUN apk update && apk upgrade --no-cache
 
 ARG USERNAME=steadybit
