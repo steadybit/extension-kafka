@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.2.36
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.18
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- golang.org/x/crypto v0.59.0 → v0.60.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- k8s.io/api v0.37.3 → v0.37.4
+- k8s.io/apimachinery v0.37.3 → v0.37.4
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.3 → v0.37.4
+
 ## v1.2.35
 
 - fix: "Check consumer state", "Check partitions" and "Check topic lag" fail with an error when the consumer group or topic does not exist or the name matches more than one, instead of passing without data
