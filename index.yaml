@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.2.36
+    created: "2026-12-28T16:00:21.99540723Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit Kafka extension Helm chart for Kubernetes.
+    digest: 33d95815c1cb103d08066c0a0e3100786f1fe1c7bb2ac2fdd78a8e9f9c67a55f
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: antoine@steadybit.com
+      name: achoimet
+    name: steadybit-extension-kafka
+    sources:
+    - https://github.com/steadybit/extension-kafka
+    urls:
+    - https://github.com/steadybit/extension-kafka/releases/download/steadybit-extension-kafka-1.0.74/steadybit-extension-kafka-1.0.74.tgz
+    version: 1.0.74
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.2.36
     created: "2026-12-21T06:21:57.804707188Z"
     dependencies:
     - name: extensionlib
@@ -2042,4 +2068,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-kafka/releases/download/steadybit-extension-kafka-1.0.1/steadybit-extension-kafka-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-21T06:21:57.805090256Z"
+generated: "2026-12-28T16:00:21.995641959Z"
