@@ -1,0 +1,1 @@
+{{- include "extensionlib.networkPolicy" (list . 8083 8084) -}}
