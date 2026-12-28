@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.37
+
+### Dependency updates
+
+- Go 1.26.0 → 1.27.0
+- github.com/emicklei/go-restful/v3 v3.13.0 (removed)
+- github.com/fxamacker/cbor/v2 v2.9.1 → v2.9.4
+- github.com/go-openapi/jsonpointer v1.0.1 → v1.0.2
+- github.com/go-openapi/jsonreference v1.0.1 → v1.0.2
+- github.com/go-openapi/swag/* v0.29.2 (removed) (8 modules)
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.18 → v1.4.19
+- golang.org/x/time v0.15.0 → v0.16.0
+- k8s.io/api v0.37.4 → v0.38.0
+- k8s.io/apimachinery v0.37.4 → v0.38.0
+- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad → v0.0.0-20261014044854-ca3452a79603
+- k8s.io/streaming v0.37.4 → v0.38.0
+- sigs.k8s.io/structured-merge-diff/v7 v7.0.1 (added)
+
 ## v1.2.36
 
 ### Dependency updates
